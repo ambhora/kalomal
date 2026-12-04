@@ -1,0 +1,22 @@
+site_name: dice-rs
+site_description: Random number generation
+docs_dir: docs/web
+site_dir: build/site
+
+theme:
+  name: materialx
+  features:
+    - content.code.copy
+    - navigation.instant
+    - navigation.top
+    - search.highlight
+
+plugins:
+  - search
+  - cpdocs:
+      mount: reference/api
+
+nav:
+  - Home: index.md
+  - Command line: cli.md
+  - API reference: api.md

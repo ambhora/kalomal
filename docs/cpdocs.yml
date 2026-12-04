@@ -1,0 +1,16 @@
+contract: 3
+
+# rustdoc writes JSON only on the nightly toolchain, so the hooks ask for it here and the crate
+# itself stays on stable.
+build:
+  feature-sets: >
+    cpdocs rust feature-sets --toolchain nightly
+    --source "{{source}}" --output "{{output-file}}"
+  build: >
+    cpdocs rust build --toolchain nightly
+    --source "{{source}}" --feature-set "{{feature-set}}" --output "{{output-file}}"
+
+checks:
+  broken-references: fail
+
+versions: [main]

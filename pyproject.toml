@@ -1,0 +1,13 @@
+# The Python tools that build the documentation. dice-rs itself is a Rust crate, so this project is
+# never built or installed as a Python package.
+[project]
+name = "dice-rs-docs"
+version = "0.0.0"
+requires-python = ">=3.11"
+
+[dependency-groups]
+docs = ["cpdocs>=0.5.5", "properdocs>=1.6.7", "mkdocs-materialx"]
+
+[tool.uv]
+package = false
+default-groups = ["docs"]
